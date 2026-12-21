@@ -41,10 +41,10 @@ jobs:
           # `cargo test` links against the runner's system Python, so a cache
           # built on an older image links a libpython that no longer exists.
           env-vars: ImageOS ImageVersion
-      - uses: taiki-e/install-action@v2.87.30
+      - uses: taiki-e/install-action@v2.90.10
         with:
           tool: cargo-llvm-cov
-      - uses: astral-sh/setup-uv@v10.3.2
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Tests and coverage with MOSEK license
         env:
           MSK_LICENSE: ${{ secrets.MSK_LICENSE }}
@@ -102,10 +102,10 @@ jobs:
           # `cargo test` links against the runner's system Python, so a cache
           # built on an older image links a libpython that no longer exists.
           env-vars: ImageOS ImageVersion
-      - uses: taiki-e/install-action@v2.87.30
+      - uses: taiki-e/install-action@v2.90.10
         with:
           tool: cargo-llvm-cov
-      - uses: astral-sh/setup-uv@v10.3.2
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Tests and coverage with MOSEK license
         env:
           MSK_LICENSE: ${{ secrets.MSK_LICENSE }}

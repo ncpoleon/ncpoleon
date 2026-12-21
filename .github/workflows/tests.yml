@@ -94,7 +94,7 @@ jobs:
           # Without this every combination shares one cache entry and they
           # overwrite each other's.
           key: ${{ matrix.os }}-${{ matrix.python-version }}
-      - uses: astral-sh/setup-uv@v10.3.2
+      - uses: astral-sh/setup-uv@v10.4.0
       # uv downloads an interpreter only when no installed one matches, and its
       # managed builds for this runner are x86_64. Taking one would make maturin
       # target `x86_64-pc-windows-msvc` against an aarch64 host toolchain, which
@@ -125,7 +125,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
           key: lowest
-      - uses: astral-sh/setup-uv@v10.3.2
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Python tests
         env:
           UV_RESOLUTION: lowest-direct
