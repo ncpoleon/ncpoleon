@@ -41,10 +41,10 @@ jobs:
           # `cargo test` links against the runner's system Python, so a cache
           # built on an older image links a libpython that no longer exists.
           env-vars: ImageOS ImageVersion
-      - uses: taiki-e/install-action@v2.90.10
+      - uses: taiki-e/install-action@v2.91.7
         with:
           tool: cargo-llvm-cov
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Tests and coverage with MOSEK license
         env:
           MSK_LICENSE: ${{ secrets.MSK_LICENSE }}
@@ -59,14 +59,14 @@ jobs:
           MOSEKLM_LICENSE_FILE="$HOME/mosek.lic" uv run --all-extras --dev --config-setting 'build-args=--profile=dev' pytest --cov=ncpoleon --cov-report xml
           cargo llvm-cov report --lcov --output-path coverage.lcov
       - name: Upload Rust coverage
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.lcov
           flags: rust
           disable_search: true
       - name: Upload Python coverage
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
@@ -102,10 +102,10 @@ jobs:
           # `cargo test` links against the runner's system Python, so a cache
           # built on an older image links a libpython that no longer exists.
           env-vars: ImageOS ImageVersion
-      - uses: taiki-e/install-action@v2.90.10
+      - uses: taiki-e/install-action@v2.91.7
         with:
           tool: cargo-llvm-cov
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Tests and coverage with MOSEK license
         env:
           MSK_LICENSE: ${{ secrets.MSK_LICENSE }}
@@ -120,7 +120,7 @@ jobs:
           MOSEKLM_LICENSE_FILE="$HOME/mosek.lic" uv run --all-extras --dev --config-setting 'build-args=--profile=dev' pytest --cov=ncpoleon --cov-report xml
           cargo llvm-cov report --lcov --output-path coverage.lcov
       - name: Upload Rust coverage
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           override_pr: ${{ github.event.number }}
@@ -129,7 +129,7 @@ jobs:
           flags: rust
           disable_search: true
       - name: Upload Python coverage
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           override_pr: ${{ github.event.number }}
